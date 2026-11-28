@@ -135,13 +135,34 @@ makes step 05 pass again. The mechanism is still not known (see "Likely mechanis
 
 Ubuntu Server 24.04 is listed as working with 1.02 or later.
 
-**Background (why the new builds differ):**
-- 2024.2 added the SDT (system device tree) build flow next to XSCT; from 2025.1 SDT is the
-  only flow. That's the `sdt` in `k26-smk-kr-sdt-v1.08-…`.
-- From 1.06 the firmware is built with AMD's EDF Yocto distro (AMD images log in as `amd-edf`
-  instead of `petalinux`).
-- From 2026.1 boot firmware is "flat": a fixed image per starter kit instead of one image per
-  SOM that detects the carrier board at boot.
+**Background (why the new builds differ):** AMD is replacing its Xilinx-era embedded tools
+with standard open tooling, and the boot firmware was rebuilt with the new tools.
+
+- **SDT (System Device Tree):** a new way to generate the hardware description. One device tree
+  describes the whole chip (A53 cores, R5 cores, PMU, PL), and the Lopper tool cuts it down into
+  the device tree each piece of software needs. It replaces XSCT, the Tcl tool that generated BSPs
+  and Linux device trees from the Vivado `.xsa`. 2024.2 offered both flows; from 2025.1 SDT is the
+  only one. That's the `sdt` in `k26-smk-kr-sdt-v1.08-…`; v1.05 is the first SDT build.
+  *Why it matters here:* the boot firmware contains U-Boot and passes a device tree to Linux. A
+  different generator can produce different node names, memory regions or properties for the same
+  hardware.
+- **EDF (Embedded Development Framework):** AMD's replacement for PetaLinux from 2025.1. It's
+  plain Yocto plus AMD layers (`meta-amd-edf`) with prebuilt reference images (they log in as
+  `amd-edf` instead of `petalinux`). Firmware from v1.06 is built with it.
+  *Why it matters here:* Ubuntu doesn't use EDF's Linux, but the firmware's defaults are now
+  tuned and tested for EDF images, not for Ubuntu 22.04.
+- **"Flat" images (2026.1, v1.07+):** a fixed image per starter kit instead of one image per SOM
+  that detects the carrier board at boot.
+
+In short: SDT changed how the hardware description is generated, EDF changed which Linux the
+firmware is built and tested against, and "flat" changed how the image is tied to the kit. Each
+one moves the firmware away from what Ubuntu 22.04 + PYNQ were built for.
+
+**Which version to try next (if any):** v1.05 is the smallest step from v1.04 (SDT only, still
+per-SOM). v1.06 adds EDF, and v1.07 adds the flat images. Going in that order tells you which
+change breaks PYNQ. AMD lists no 1.05/1.06 fix that matters for Ubuntu 22.04, so the only reasons
+to try are diagnosis or preparing for newer firmware/Ubuntu 24.04. With B (v1.04) active,
+`bootfw_update -i` writes to A, so v1.04 stays safe.
 
 **Likely mechanism (inference, not verified):** Ubuntu 22.04's boot scripts and PYNQ's
 device-tree overlay (`insert_dtbo.py`) were made for what the older firmware hands to Linux.
