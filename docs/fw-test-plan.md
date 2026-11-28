@@ -1,6 +1,8 @@
 # Firmware test plan: v1.04 vs v1.05 (PYNQ buffer allocation)
 
-**Status:** open. Not started. Background and reasoning: `docs/firmware-updates.md` →
+**Status:** open, **optional**. Not started. v1.04 suits both Ubuntu 22.04 and 24.04
+(`docs/dual-sd.md`), so no newer firmware is needed. This test only answers which change in
+the newer firmware breaks PYNQ. Phase 0 (the v1.04 reference) is still worth doing. Background and reasoning: `docs/firmware-updates.md` →
 "Which firmware for Ubuntu 22.04 + PYNQ". Current state: Image B (v1.04) active and working,
 Image A holds v1.08 (PYNQ `allocate()` fails on it).
 
