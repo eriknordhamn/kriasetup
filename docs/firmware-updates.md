@@ -164,6 +164,21 @@ change breaks PYNQ. AMD lists no 1.05/1.06 fix that matters for Ubuntu 22.04, so
 to try are diagnosis or preparing for newer firmware/Ubuntu 24.04. With B (v1.04) active,
 `bootfw_update -i` writes to A, so v1.04 stays safe.
 
+**Testing v1.05:** it's the smallest step from v1.04, but not a pure SDT test. It also moves from
+2024.2 to 2025.1.1 versions of U-Boot, ATF and the PMU firmware.
+- Step 05 **passes** on 1.05: SDT and the 2025.1 update are fine. Suspect EDF (1.06) or the flat
+  images (1.07+), and try 1.06 next.
+- Step 05 **fails** on 1.05: the cause is SDT or the 2025.1 update. Compare the device trees.
+
+**Device-tree dumps for comparison.** Take one on v1.04 *before* flashing anything: it's the
+known-good reference, and getting it later means switching slots with the recovery tool again.
+```sh
+sudo apt install device-tree-compiler      # once
+sudo dtc -I fs -O dts /proc/device-tree > ~/dt-$(date +%F)-v1.0X.dts 2>/dev/null
+```
+Name each dump after the firmware it came from, and copy it into `references/`. `diff` two
+dumps and look at `reserved-memory`, `chosen` (boot arguments), and the PL / `zocl`-related nodes.
+
 **Likely mechanism (inference, not verified):** Ubuntu 22.04's boot scripts and PYNQ's
 device-tree overlay (`insert_dtbo.py`) were made for what the older firmware hands to Linux.
 The flat SDT image may hand over a different reserved-memory/CMA layout or `zocl` setup, so the PL
