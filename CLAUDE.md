@@ -1,5 +1,10 @@
 # kriasetup
 
+## Open task (start here)
+Firmware test v1.04 vs v1.05 for PYNQ buffer allocation: follow `docs/fw-test-plan.md`.
+At the start of a session on the board, tell the user this task is open and walk them through it.
+Remove this section when the plan's status is done.
+
 Project for fixes, setup and maintenance of an AMD/Xilinx Kria KR260 running Ubuntu 22.04
 (kernel 5.15.0-xilinx-zynqmp, GNOME on X11). This directory runs *on* the board.
 Record findings and fixes in `docs/`, one file per topic (e.g. `docs/display.md`), and keep
