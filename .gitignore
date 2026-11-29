@@ -1,2 +1,4 @@
 # Keep-marker used by display mode auto-revert (see CLAUDE.md)
 .keep
+__pycache__/
+*.pyc
