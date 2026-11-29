@@ -1,19 +1,20 @@
 # Two SD cards: Ubuntu 22.04 Desktop and Ubuntu 24.04 Server
 
-**Status:** plan. The 24.04 card isn't set up yet.
+**Status:** both cards boot on v1.05. The 24.04 card is installed and updated (2026-11-29);
+PYNQ on 24.04 isn't tried yet.
 
 ## How it fits together
 - The boot firmware (`BOOT.BIN`) is in QSPI on the SOM and is **shared** by every card.
 - Each SD card is a complete, independent OS, including its own `/boot/firmware` (boot script,
   `cma=` value, kernel, device tree). Settings and installed workarounds don't carry over.
-- Swapping cards switches OS, as long as one firmware suits both. Whether v1.05 runs 24.04 is
-  **not known yet**: test it before relying on this setup.
+- Swapping cards switches OS. v1.05 boots both (22.04 with PYNQ verified, 24.04 booted
+  2026-11-29).
 
 ## Firmware: v1.05 (Image A) active, validated 2026-11-29
 | OS | AMD's requirement (wiki snapshot in `references/`) | v1.05 |
 |---|---|---|
 | Ubuntu Desktop 22.04 | 2022.1 or later, except 1.04 (DP on first boot only) | Proven here, including PYNQ (`docs/fw-test-plan.md`, 2026-11-29) |
-| Ubuntu Server 24.04 | 1.02 or later | Qualifies on paper; not yet tested here |
+| Ubuntu Server 24.04 | 1.02 or later | Boots here (2026-11-29); PYNQ not yet tried |
 
 v1.04 stays in Image B as a fallback (also proven with PYNQ on 22.04).
 
@@ -31,10 +32,64 @@ AMD provides only a **server** image for 24.04 on Kria (no Desktop image).
 - **Adding a desktop:** `sudo apt install ubuntu-desktop-minimal` is possible, but neither
   AMD nor Canonical tests it on Kria. Expect display and GPU rough edges.
 - **Workarounds:** `dp-wake-fix` and the GNOME idle settings don't apply.
-- **CMA:** expected to have much more free CMA without GNOME on DisplayPort (`docs/cma.md`).
-  Not measured.
+- **CMA:** `cma=800M` on this card, and almost all of it is free with no desktop
+  (`CmaTotal` 800 MB, `CmaFree` 793 MB; see below). Compare 22.04 with GNOME: often <150 MB free
+  (`docs/cma.md`).
+- **Don't run `do-release-upgrade`:** the login banner offers 26.04, which AMD's page doesn't
+  list for Kria.
 
-## Open questions before setting up the 24.04 card
+## 24.04 card: state on this board (2026-11-29, boot FW v1.05)
+```
+$ uname -r
+6.8.0-1015-xilinx
+$ cat /proc/cmdline
+ root=LABEL=writable rootwait earlycon console=ttyPS1,115200 console=tty1 clk_ignore_unused … xilinx_tsn_ep.st_pcp=4 cma=800M
+$ grep -i cma /proc/meminfo
+CmaTotal:         819200 kB
+CmaFree:          812508 kB
+```
+(The middle of the cmdline was cut off on screen.) Network by DHCP on the router; user
+`ubuntu`. Installed with `sudo apt update && sudo apt full-upgrade`, then rebooted.
+
+## 24.04 card: first boot and troubleshooting
+- **Console:** log in on the serial console (micro-USB, second COM port, 115200, PuTTY) or a
+  USB keyboard + DisplayPort. Default login `ubuntu`/`ubuntu`, which must be changed at first
+  login. Wait a few minutes on first boot for cloud-init.
+- **`ZynqMP>` prompt** = U-Boot found nothing to boot and fell through to network boot
+  (DHCP/TFTP lines) and JTAG. Usually a key was pressed during U-Boot's countdown (type `boot`)
+  or the card isn't detected.
+- **The KR260 microSD slot is behind a USB card reader**, not an MMC controller.
+  `boot_targets=usb0 … usb4 pxe dhcp jtag`, and `mmc list` → "No MMC device" is normal.
+  Check the card with:
+  ```
+  usb reset
+  usb tree        # reader shows as "Generic Ultra Fast Media" mass storage
+  usb storage
+  ls usb 0:1
+  ```
+  `Device NOT ready` / `Request Sense returned 02 3A 00` = **no card in the reader**. On
+  2026-11-29 that was a card that wasn't pushed in fully.
+- **Keyboard on the board's console is US layout.** `sudo loadkeys se` (no special characters
+  needed) until reboot. Permanent: `sudo dpkg-reconfigure keyboard-configuration` (the package
+  name is `keyboard-configuration`). Until fixed, `-` is on the Swedish `+` key and `/` on `-`.
+  A password typed with symbols or å/ä/ö under the wrong layout won't match later.
+
+## Headless setup (SSH, keys, logins without a browser on the board)
+Use the PC as screen and browser, and the board as an SSH target.
+1. Get the IP on the console: `ip -4 a`. From the PC: `ssh ubuntu@<ip>` (Windows has `ssh` in
+   `cmd`/PowerShell). Copy and paste then work, and the PC's keyboard layout applies.
+2. Key login from the PC (Windows has no `ssh-copy-id`):
+   ```
+   ssh-keygen -t ed25519
+   type %USERPROFILE%\.ssh\id_ed25519.pub | ssh ubuntu@<ip> "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
+   ```
+3. GitHub from the board: `ssh-keygen -t ed25519` on the board, `cat ~/.ssh/id_ed25519.pub`,
+   and add the key in GitHub (Settings → SSH keys) from the PC's browser. Or `gh auth login`
+   → web browser: it prints a URL and a one-time code to enter on the PC.
+4. Claude Code: `claude` prints a login URL; open it on the PC and paste the code back.
+5. Optional: VS Code **Remote-SSH** on the PC for editing, a terminal and file transfer.
+
+## Open questions (24.04 card)
 - [ ] Does Kria-PYNQ support Ubuntu 24.04? Check the `Xilinx/Kria-PYNQ` README first.
-- [ ] Boot the 24.04 card on v1.05 and record `uname -r`, `/proc/cmdline` and the CMA numbers.
+- [x] Boot the 24.04 card on v1.05 and record `uname -r`, `/proc/cmdline` and the CMA numbers.
 - [ ] Run `tools/alloc_test.py` and `kr260intro` step 05 there (if PYNQ installs).
