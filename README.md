@@ -12,6 +12,7 @@ running Ubuntu 22.04 (kernel `xilinx-zynqmp`, GNOME on X11).
 | [docs/firmware-updates.md](docs/firmware-updates.md) | How boot firmware, OS boot files, kernel/packages and PL apps are updated |
 | [docs/fw-test-plan.md](docs/fw-test-plan.md) | Done: v1.04 vs v1.05 firmware test for PYNQ buffer allocation (v1.05 passes, now active), with `tools/` scripts |
 | [docs/dual-sd.md](docs/dual-sd.md) | Two SD cards (22.04 Desktop, 24.04 Server) on one firmware; what "Server" means |
+| [docs/pynq.md](docs/pynq.md) | PYNQ vs Kria-PYNQ, versions (3.0.1 on 22.04, 4.0 for 24.04), options for the 24.04 card |
 | [docs/cma.md](docs/cma.md) | CMA pool for PYNQ buffers: what uses it, how to enlarge it (`cma=` boot arg), why there is none on boot FW v1.08 |
 | [references/Kria_SOMs_Starter_Kits-271126-155240.pdf](references/Kria_SOMs_Starter_Kits-271126-155240.pdf) | Snapshot of AMD's "Kria SOMs & Starter Kits" wiki page, 2026-11-27: boot FW versions, Ubuntu compatibility, QSPI map |
 

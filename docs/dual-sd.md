@@ -104,7 +104,22 @@ Use the PC as screen and browser, and the board as an SSH target.
 4. Claude Code: `claude` prints a login URL; open it on the PC and paste the code back.
 5. Optional: VS Code **Remote-SSH** on the PC for editing, a terminal and file transfer.
 
+## Desktop on the 24.04 card (optional)
+```sh
+sudo apt update
+sudo apt install ubuntu-desktop-minimal
+sudo reboot
+```
+- Not tested by AMD or Canonical on Kria: expect display/GPU rough edges.
+- **CMA:** the pool is 800 MB (793 MB free without a desktop). GNOME took ~880 MB of CMA on
+  22.04, so check `grep -i cma /proc/meminfo` once the desktop is up. If it's nearly full, raise
+  `cma=` (`docs/cma.md`) or use a lighter desktop (`xubuntu-core`).
+- 24.04's GNOME defaults to Wayland; `xrandr`-based fixes like `dp-wake-fix` need **Ubuntu on
+  Xorg** (pick it on the login screen).
+- Remove: `sudo apt remove ubuntu-desktop-minimal && sudo apt autoremove`.
+
 ## Open questions (24.04 card)
-- [ ] Does Kria-PYNQ support Ubuntu 24.04? Check the `Xilinx/Kria-PYNQ` README first.
+- [x] Does Kria-PYNQ support Ubuntu 24.04? **No**: `install.sh` exits on anything but 22.04.
+  PYNQ 4.0 targets 24.04 but has no Kria installer. Options: `docs/pynq.md`.
 - [x] Boot the 24.04 card on v1.05 and record `uname -r`, `/proc/cmdline` and the CMA numbers.
 - [ ] Run `tools/alloc_test.py` and `kr260intro` step 05 there (if PYNQ installs).
