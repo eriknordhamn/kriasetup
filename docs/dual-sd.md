@@ -49,7 +49,8 @@ CmaTotal:         819200 kB
 CmaFree:          812508 kB
 ```
 (The middle of the cmdline was cut off on screen.) Network by DHCP on the router; user
-`ubuntu`. Installed with `sudo apt update && sudo apt full-upgrade`, then rebooted.
+`ubuntu`. **DisplayPort works:** the text console and login show on the Dell monitor, with a
+USB keyboard (US layout until `loadkeys se`). Installed with `sudo apt update && sudo apt full-upgrade`, then rebooted.
 
 ## 24.04 card: first boot and troubleshooting
 - **Console:** log in on the serial console (micro-USB, second COM port, 115200, PuTTY) or a
