@@ -1,6 +1,8 @@
 # Firmware test plan: v1.04 vs v1.05 (PYNQ buffer allocation)
 
-**Status:** open, **optional**. Phase 0 done 2026-11-29 (v1.04 passes); Phases 1–3 not started. v1.04 works for Ubuntu 22.04 + PYNQ; for 24.04 it
+**Status:** open, **optional**. Phase 0 done 2026-11-29 (v1.04 passes). Phase 1 in progress: the user is flashing v1.05
+into slot A manually (2026-11-29); snapshot and compare after the reboot. Goal changed from a
+trial to a likely upgrade: keep v1.05 if it matches v1.04 on 22.04. v1.04 works for Ubuntu 22.04 + PYNQ; for 24.04 it
 qualifies on AMD's list but is untested here (`docs/dual-sd.md`). If 24.04 doesn't work on v1.04,
 this test becomes relevant again. This test only answers which change in
 the newer firmware breaks PYNQ. Phase 0 (the v1.04 reference) is still worth doing. Background and reasoning: `docs/firmware-updates.md` →
