@@ -1,0 +1,15 @@
+== /home/erik/Development/repo/kriasetup/tools/run_pynq.sh /home/erik/Development/repo/kriasetup/tools/alloc_test.py
+CMA before: {'CmaTotal': 1000, 'CmaFree': 513} (MB)
+Overlay loaded: /home/erik/step05/linear_layer_accel.bit
+Allocations (each freed before the next):
+     1 MB: ok   phys=0x37200000  CmaFree=460 MB
+     4 MB: ok   phys=0x37200000  CmaFree=457 MB
+    16 MB: ok   phys=0x37200000  CmaFree=442 MB
+    64 MB: ok   phys=0x37200000  CmaFree=388 MB
+   128 MB: ok   phys=0x37200000  CmaFree=322 MB
+   256 MB: ok   phys=0x37200000  CmaFree=194 MB
+   512 MB: ok   phys=0x37200000  CmaFree=10 MB
+   768 MB: ok   phys=0x37200000  CmaFree=9 MB
+Largest single buffer: 768 MB
+CMA after: {'CmaTotal': 1000, 'CmaFree': 772} (MB)
+ALLOC TEST PASS

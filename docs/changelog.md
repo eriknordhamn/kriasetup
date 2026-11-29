@@ -5,6 +5,56 @@ Details and background: `docs/display.md`.
 
 ---
 
+## 2026-11-29: Boot firmware v1.05 flashed into Image A and validated
+
+**What:** v1.05 (`K26-BootFW-v1.05.bin`, SDT build) written to Image A (overwrote v1.08) by the
+user with `sudo xmutil bootfw_update -i`, rebooted, tested, then marked good with
+`sudo xmutil bootfw_update -v`. Image A (v1.05) is now the active slot; v1.04 stays in Image B.
+
+**Why:** test whether the SDT build flow (first in v1.05) breaks PYNQ buffer allocation like
+v1.08 does (`docs/fw-test-plan.md`), and if not, move to a firmware AMD lists for Ubuntu 24.04
+so the same firmware can serve both SD cards (`docs/dual-sd.md`).
+
+**Before** (`references/fw-tests/v1.04/bootfw_status.txt`):
+```
+Image A: Bootable
+Image B: Bootable
+Requested Boot Image: Image B
+Last Booted Image: Image B
+XilinxSom_QspiImage-k26-v2.1-06140636
+ImageA Revision Info: k26-smk-kr-sdt-v1.08-20261107132709
+ImageB Revision Info: k26-smk-v1.04-20250410071436
+```
+**After validation** (`references/fw-tests/v1.05/bootfw_status_validated.txt`):
+```
+Image A: Bootable
+Image B: Bootable
+Requested Boot Image: Image A
+Last Booted Image: Image A
+XilinxSom_QspiImage-k26-v2.1-06140636
+ImageA Revision Info: k26-smk-sdt-v1.05-20250912165210
+ImageB Revision Info: k26-smk-v1.04-20250410071436
+```
+(Before `-v` it showed `Image A: Non Bootable`, as expected for an unvalidated trial.)
+
+**How it was verified:** `tools/fw_snapshot.sh v1.05` on Ubuntu 22.04, compared with v1.04
+(`references/fw-tests/`): `ALLOC TEST PASS` (largest buffer 768 MB vs 256 MB on v1.04),
+`Step 05 PASS`. Kernel, cmdline (`cma=1000M`), CMA pool, `zocl`, modules and overlays are
+identical. The device tree differs only in the U-Boot version (`2024.01` → `2025.01`) and the
+initrd addresses. The bigger buffer most likely comes from less CMA being pinned in this boot
+(513 MB free before the test vs 80 MB on v1.04), not from the firmware.
+
+**Is it still needed?** It's the active firmware, not a workaround. Recheck PYNQ
+(`tools/run_pynq.sh tools/alloc_test.py`) after any further firmware change.
+
+**Note:** A is now active, so the next `bootfw_update -i` writes to **Image B and overwrites
+v1.04**.
+
+**How to go back to v1.04:** Boot Image Recovery Tool → **Requested Boot Image → Image B →
+Configure** (`docs/firmware-updates.md`; PC Ethernet forced to 100 Mbps). Nothing needs flashing.
+
+---
+
 ## 2026-11-27: Requested boot image switched from A (v1.08) to B (v1.04)
 
 **Problem:** on boot FW v1.08 (Image A), `pynq.allocate()` fails, so `kr260intro` step 05

@@ -1,19 +1,5 @@
 # kriasetup
 
-## Open task (start here)
-Firmware test v1.04 vs v1.05 for PYNQ buffer allocation: follow `docs/fw-test-plan.md`.
-**Where it stands (2026-11-29):** Phase 0 done (v1.04 passes, `references/fw-tests/v1.04/`). The user
-decided to move to v1.05 and is flashing it into slot A **manually**, then rebooting. Plan: if
-v1.05 is as good as v1.04 on 22.04, keep it (validate) and use it for the 24.04 card too (AMD
-lists 24.04 as supported on 1.02+).
-**Next session, start with:** ask the user to run `! sudo xmutil bootfw_status` (expect Last Booted:
-Image A, v1.05; if it shows Image B, the v1.05 boot failed or fell back: record that), then
-`! tools/fw_snapshot.sh v1.05`, then do Phase 2 (compare with v1.04). Don't validate
-(`bootfw_update -v`) until the results are reviewed with the user. Then log before/after
-`bootfw_status` in `docs/changelog.md` (before = `references/fw-tests/v1.04/bootfw_status.txt`).
-At the start of a session on the board, tell the user this task is open and walk them through it.
-Remove this section when the plan's status is done.
-
 Project for fixes, setup and maintenance of an AMD/Xilinx Kria KR260 running Ubuntu 22.04
 (kernel 5.15.0-xilinx-zynqmp, GNOME on X11). This directory runs *on* the board.
 Record findings and fixes in `docs/`, one file per topic (e.g. `docs/display.md`), and keep

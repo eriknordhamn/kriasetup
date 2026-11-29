@@ -1,0 +1,8 @@
+== sudo xmutil bootfw_status (after sudo xmutil bootfw_update -v, 2026-11-29)
+Image A: Bootable
+Image B: Bootable
+Requested Boot Image: Image A
+Last Booted Image: Image A
+XilinxSom_QspiImage-k26-v2.1-06140636
+ImageA Revision Info: k26-smk-sdt-v1.05-20250912165210
+ImageB Revision Info: k26-smk-v1.04-20250410071436

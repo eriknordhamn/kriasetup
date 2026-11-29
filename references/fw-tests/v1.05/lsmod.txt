@@ -1,0 +1,3 @@
+== bash -c lsmod | grep -e zocl -e uio
+zocl                  204800  1
+uio_pdrv_genirq        20480  0

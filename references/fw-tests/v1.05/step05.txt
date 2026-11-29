@@ -1,0 +1,17 @@
+== bash -c cd ~/step05 && ./run_pynq.sh linear_layer_test.py
+Overlay loaded successfully.
+IP cores in overlay: ['axi_dma_0', 'zynq_ultra_ps_e_0']
+DMA ceiling: hwh=26 ip_dict=26 -> using 26 bits (67108863 bytes); limits before (67108863, 67108863, 67108863)
+             limits after  (67108863, 67108863, 67108863)
+PASS minimal: N=8 M=1, 1 rows correct, 1 wrapped [0.62 ms, 0 MMAC/s incl. overhead]
+PASS single-beat rows: N=8 M=4, 4 rows correct, 2 wrapped [0.51 ms, 0 MMAC/s incl. overhead]
+PASS small: N=64 M=4, 4 rows correct, 1 wrapped [0.51 ms, 1 MMAC/s incl. overhead]
+PASS medium: N=256 M=8, 8 rows correct, 2 wrapped [0.51 ms, 4 MMAC/s incl. overhead]
+PASS unaligned N=100: N=100 M=3, 3 rows correct, 2 wrapped [0.52 ms, 1 MMAC/s incl. overhead]
+PASS unaligned N=1: N=1 M=2, 2 rows correct, 1 wrapped [0.52 ms, 0 MMAC/s incl. overhead]
+PASS truncating: N=1024 M=4, 4 rows correct, 3 wrapped [0.54 ms, 8 MMAC/s incl. overhead]
+PASS reload 1: N=32 M=2, 2 rows correct, 1 wrapped [0.52 ms, 0 MMAC/s incl. overhead]
+PASS reload 2: N=512 M=2, 2 rows correct, 1 wrapped [0.50 ms, 2 MMAC/s incl. overhead]
+PASS reload 3: N=128 M=6, 6 rows correct, 4 wrapped [0.52 ms, 1 MMAC/s incl. overhead]
+PASS max vector: N=4096 M=2, 2 rows correct, 2 wrapped [0.55 ms, 15 MMAC/s incl. overhead]
+Step 05 PASS

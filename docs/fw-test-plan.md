@@ -1,13 +1,9 @@
 # Firmware test plan: v1.04 vs v1.05 (PYNQ buffer allocation)
 
-**Status:** open, **optional**. Phase 0 done 2026-11-29 (v1.04 passes). Phase 1 in progress: the user is flashing v1.05
-into slot A manually (2026-11-29); snapshot and compare after the reboot. Goal changed from a
-trial to a likely upgrade: keep v1.05 if it matches v1.04 on 22.04. v1.04 works for Ubuntu 22.04 + PYNQ; for 24.04 it
-qualifies on AMD's list but is untested here (`docs/dual-sd.md`). If 24.04 doesn't work on v1.04,
-this test becomes relevant again. This test only answers which change in
-the newer firmware breaks PYNQ. Phase 0 (the v1.04 reference) is still worth doing. Background and reasoning: `docs/firmware-updates.md` →
-"Which firmware for Ubuntu 22.04 + PYNQ". Current state: Image B (v1.04) active and working,
-Image A holds v1.08 (PYNQ `allocate()` fails on it).
+**Status:** done 2026-11-29. v1.05 passes on Ubuntu 22.04 (same as v1.04) and was validated;
+Image A (v1.05) is now the active firmware, v1.04 stays in B as a fallback. Result under Phase 2.
+Next firmware question, if ever needed: v1.06 (EDF), same procedure. Note that the next
+`bootfw_update -i` now writes to B and overwrites v1.04.
 
 Goal: find out whether the SDT build flow (first used in v1.05) is what breaks PYNQ buffer
 allocation, and keep a known-good reference for later comparisons.
@@ -78,6 +74,16 @@ Reading it:
   (v1.07+); v1.06 is the next test, same procedure.
 - v1.05 **fails**: the cause is SDT or the 2025.1 update. The DT and cmdline diffs should show
   what changed.
+
+**Result (2026-11-29): v1.05 passes.** Booted Image A `k26-smk-sdt-v1.05-20250912165210`.
+- `ALLOC TEST PASS`, all sizes 1–768 MB ok (v1.04: 256 MB, 512 MB failed). `Step 05 PASS`.
+- cmdline, CMA (1000 MB), modules, overlays identical; `zocl` 2.13.479 loads.
+- `dt.dts`: only `u-boot,version` (`2024.01` → `2025.01-g95ca2579c337`) and the initrd addresses differ.
+- The larger buffer is most likely boot-to-boot CMA fragmentation (513 MB `CmaFree` before the test
+  vs 80 MB on v1.04), not the firmware. Conclusion: at least as good as v1.04.
+- So SDT and the 2025.1 update don't break PYNQ; v1.08's failure comes from EDF (v1.06) or the
+  flat images (v1.07+).
+- Validated with `bootfw_update -v`; status before/after in `docs/changelog.md`.
 
 ## Phase 3: back to v1.04
 - v1.05 not validated: `sudo reboot` → boots B again. Check with `sudo xmutil bootfw_status`.

@@ -22,23 +22,22 @@ which one boots. There is also a separate Recovery Image. (`cat /proc/mtd` shows
 An update is written to the **inactive** slot. The new slot boots once on trial and must be marked good,
 or the board falls back to the old slot. That makes a bad update recoverable.
 
-### State on this board (2026-11-27)
+### State on this board (2026-11-29)
 ```
 Image A: Bootable
 Image B: Bootable
-Requested Boot Image: Image B
-Last Booted Image: Image B
+Requested Boot Image: Image A
+Last Booted Image: Image A
 XilinxSom_QspiImage-k26-v2.1-06140636
-ImageA Revision Info: k26-smk-kr-sdt-v1.08-20261107132709
+ImageA Revision Info: k26-smk-sdt-v1.05-20250912165210
 ImageB Revision Info: k26-smk-v1.04-20250410071436
 ```
-- **Image B** (v1.04, generic K26 starter kit build, 2025-04-10) is active. It was selected with
-  the Boot Image Recovery Tool on 2026-11-27 (nothing flashed). PYNQ `allocate()` works on it
-  (`kr260intro` step 05 PASS).
-- **Image A** (v1.08, KR260 `smk-kr` SDT build, 2026-11-07) is inactive: PYNQ buffer allocation
-  fails on it.
-- The next `bootfw_update -i` now writes to **Image A**, replacing v1.08. v1.04 in B is safe.
-- Before 2026-11-27, A was requested and active. See `docs/changelog.md`.
+- **Image A** (v1.05, generic K26 SDT build, 2025-09-12) is active and validated (2026-11-29).
+  PYNQ `allocate()` works on it (alloc test and `kr260intro` step 05 PASS, `docs/fw-test-plan.md`).
+- **Image B** (v1.04, 2025-04-10) is the fallback and also works with PYNQ.
+- The next `bootfw_update -i` writes to **Image B**, replacing v1.04.
+- History: v1.08 was in A until 2026-11-27 (PYNQ allocation failed); B (v1.04) was active
+  2026-11-27 to 2026-11-29. See `docs/changelog.md`.
 
 ### Check the current state
 ```sh
@@ -163,6 +162,11 @@ per-SOM). v1.06 adds EDF, and v1.07 adds the flat images. Going in that order te
 change breaks PYNQ. AMD lists no 1.05/1.06 fix that matters for Ubuntu 22.04, so the only reasons
 to try are diagnosis or preparing for newer firmware/Ubuntu 24.04. With B (v1.04) active,
 `bootfw_update -i` writes to A, so v1.04 stays safe.
+
+**Result (2026-11-29): v1.05 works with Ubuntu 22.04 + PYNQ** (alloc test and step 05 PASS, DT
+unchanged apart from the U-Boot version). SDT and the 2025.1 update are not the cause, so the
+suspects for v1.08's failure are EDF (v1.06) or the flat images (v1.07+). v1.05 is now the active
+firmware. Details: `docs/fw-test-plan.md`.
 
 **Testing v1.05:** it's the smallest step from v1.04, but not a pure SDT test. It also moves from
 2024.2 to 2025.1.1 versions of U-Boot, ATF and the PMU firmware.
