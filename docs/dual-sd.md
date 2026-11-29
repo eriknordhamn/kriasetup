@@ -75,6 +75,20 @@ USB keyboard (US layout until `loadkeys se`). Installed with `sudo apt update &&
   name is `keyboard-configuration`). Until fixed, `-` is on the Swedish `+` key and `/` on `-`.
   A password typed with symbols or å/ä/ö under the wrong layout won't match later.
 
+## Adding your own user with sudo
+Logged in as `ubuntu`:
+```sh
+sudo adduser erik              # sets the password; Enter through the name fields
+sudo usermod -aG sudo erik     # sudo rights
+su - erik
+sudo whoami                    # check: prints root
+```
+- Same hardware access as `ubuntu`: `groups ubuntu`, then `sudo usermod -aG <g1>,<g2> erik`
+  (typically `dialout`, `video`, `render`).
+- SSH key login: copy the PC key as in "Headless setup", using `erik@<ip>`.
+- Once `erik` works, optionally lock the default account: `sudo passwd -l ubuntu`
+  (undo: `sudo passwd -u ubuntu`).
+
 ## Headless setup (SSH, keys, logins without a browser on the board)
 Use the PC as screen and browser, and the board as an SSH target.
 1. Get the IP on the console: `ip -4 a`. From the PC: `ssh ubuntu@<ip>` (Windows has `ssh` in
