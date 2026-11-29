@@ -133,7 +133,7 @@ makes step 05 pass again. The mechanism is still not known (see "Likely mechanis
 | 1.05, 1.06 | SDT flow, EDF distro, 2025.1–2025.2 | No statement on Ubuntu 22.04 |
 | 1.07, 1.08 | SDT, EDF, 2026.x "flat" | One fixed image per kit (`smk-kr` = KR260). AMD's 2026.1 WIC images *require* these |
 
-Ubuntu Server 24.04 is listed as working with 1.02 or later.
+Ubuntu Server 24.04 is listed as working with 1.02 or later (not tested here on v1.04).
 
 **Background (why the new builds differ):** AMD is replacing its Xilinx-era embedded tools
 with standard open tooling, and the boot firmware was rebuilt with the new tools.

@@ -1,7 +1,8 @@
 # Firmware test plan: v1.04 vs v1.05 (PYNQ buffer allocation)
 
-**Status:** open, **optional**. Not started. v1.04 suits both Ubuntu 22.04 and 24.04
-(`docs/dual-sd.md`), so no newer firmware is needed. This test only answers which change in
+**Status:** open, **optional**. Phase 0 done 2026-11-29 (v1.04 passes); Phases 1–3 not started. v1.04 works for Ubuntu 22.04 + PYNQ; for 24.04 it
+qualifies on AMD's list but is untested here (`docs/dual-sd.md`). If 24.04 doesn't work on v1.04,
+this test becomes relevant again. This test only answers which change in
 the newer firmware breaks PYNQ. Phase 0 (the v1.04 reference) is still worth doing. Background and reasoning: `docs/firmware-updates.md` →
 "Which firmware for Ubuntu 22.04 + PYNQ". Current state: Image B (v1.04) active and working,
 Image A holds v1.08 (PYNQ `allocate()` fails on it).
@@ -25,6 +26,23 @@ tools/fw_snapshot.sh v1.04
 ```
 Expect: `Last Booted Image: Image B`, `ALLOC TEST PASS`, `Step 05 PASS`.
 Commit `references/fw-tests/v1.04/`.
+
+**Result (2026-11-29):** all as expected. `Last Booted Image: Image B` (v1.04), `ALLOC TEST PASS`,
+`Step 05 PASS` (all 11 cases).
+- Kernel 5.15.0-1080, `cma=1000M`, CMA reserved at `0x35c00000`; `zocl` loaded, overlays
+  `k26-starter-kits_image_1` and `pynq`.
+- Buffers of 1–256 MB allocate and pass the write/read check; **512 MB fails**
+  (`RuntimeError: Allocate failed: 4294967295`, i.e. -1). Largest buffer: 256 MB.
+- `CmaFree` read only 80 MB before the test, yet 256 MB still allocated, and it was 665 MB
+  afterwards. `CmaFree` doesn't count CMA pages that hold movable data (page cache, user
+  memory); the kernel moves those out when a contiguous buffer is requested. A low `CmaFree` is
+  not a hard limit. 512 MB probably fails because pages that can't be moved (e.g. the GNOME
+  framebuffers, `docs/cma.md`) are scattered across the pool.
+- Step 05's DMA ceiling is 26 bits (64 MB per transfer), so the 512 MB limit doesn't affect it.
+- `dt.dts` begins with the `==` header line and two `dtc` warnings (stderr). Ignore them when
+  diffing.
+
+Compare a later firmware against these numbers: passing means at least 256 MB.
 
 ## Phase 1: v1.05 trial boot in slot A (needs the user's go-ahead)
 The repo rules require explicit approval for `bootfw_update -i`. Flashing writes to **A**

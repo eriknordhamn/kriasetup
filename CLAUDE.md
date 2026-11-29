@@ -2,7 +2,8 @@
 
 ## Open task (start here)
 Firmware test v1.04 vs v1.05 for PYNQ buffer allocation: follow `docs/fw-test-plan.md`.
-Optional: v1.04 is kept for both SD cards (`docs/dual-sd.md`); Phase 0 is the useful part.
+Optional: v1.04 is the plan for both SD cards (`docs/dual-sd.md`), but 24.04 on v1.04 is untested;
+Phase 0 is the useful part.
 At the start of a session on the board, tell the user this task is open and walk them through it.
 Remove this section when the plan's status is done.
 

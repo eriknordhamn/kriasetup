@@ -1,0 +1,3 @@
+== ls /sys/kernel/config/device-tree/overlays/
+k26-starter-kits_image_1
+pynq

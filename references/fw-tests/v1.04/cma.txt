@@ -1,0 +1,3 @@
+== grep -i cma /proc/meminfo
+CmaTotal:        1024000 kB
+CmaFree:           91220 kB

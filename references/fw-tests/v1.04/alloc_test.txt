@@ -1,0 +1,14 @@
+== /home/erik/Development/repo/kriasetup/tools/run_pynq.sh /home/erik/Development/repo/kriasetup/tools/alloc_test.py
+CMA before: {'CmaTotal': 1000, 'CmaFree': 80} (MB)
+Overlay loaded: /home/erik/step05/linear_layer_accel.bit
+Allocations (each freed before the next):
+     1 MB: ok   phys=0x36e00000  CmaFree=34 MB
+     4 MB: ok   phys=0x37400000  CmaFree=31 MB
+    16 MB: ok   phys=0x37b00000  CmaFree=17 MB
+    64 MB: ok   phys=0x45300000  CmaFree=17 MB
+   128 MB: ok   phys=0x45300000  CmaFree=18 MB
+   256 MB: ok   phys=0x50000000  CmaFree=19 MB
+   512 MB: FAIL RuntimeError: Allocate failed: 4294967295
+Largest single buffer: 256 MB
+CMA after: {'CmaTotal': 1000, 'CmaFree': 665} (MB)
+ALLOC TEST PASS

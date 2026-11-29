@@ -1,0 +1,2 @@
+== uname -a
+Linux kria 5.15.0-1080-xilinx-zynqmp #84-Ubuntu SMP Fri Sep 11 11:47:27 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux

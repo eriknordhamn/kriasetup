@@ -1,0 +1,14 @@
+== bash -c sudo dmesg | grep -i -e cma -e zocl -e "reserved mem" -e multiboot
+[    0.000000] cma: Reserved 1000 MiB at 0x0000000035c00000
+[    0.000000] Kernel command line:  root=LABEL=writable rootwait earlycon console=ttyPS1,115200 console=tty1 clk_ignore_unused uio_pdrv_genirq.of_id=generic-uio xilinx_tsn_ep.st_pcp=4 cma=1000M 
+[    0.000000] Memory: 2922024K/4194304K available (21312K kernel code, 3332K rwdata, 15696K rodata, 6912K init, 1340K bss, 248280K reserved, 1024000K cma-reserved)
+[   72.794274] [drm] Probing for xlnx,zocl
+[   72.794307] zocl-drm axi:zyxclmm_drm: IRQ index 0 not found
+[   72.803148] [drm] Initialized zocl 2.13.479 -1108732 for axi:zyxclmm_drm on minor 1
+[   72.905270] zocl-drm axi:zyxclmm_drm: zocl_create_client: created KDS client for pid(1277), ret: 0
+[   72.931880] zocl-drm axi:zyxclmm_drm: zocl_destroy_client: client exits pid(1277)
+[   89.765027] zocl-drm axi:zyxclmm_drm: zocl_create_client: created KDS client for pid(2377), ret: 0
+[   89.765110] zocl-drm axi:zyxclmm_drm: zocl_destroy_client: client exits pid(2377)
+[   89.765327] zocl-drm axi:zyxclmm_drm: zocl_create_client: created KDS client for pid(2377), ret: 0
+[   91.261797] zocl-drm axi:zyxclmm_drm: zocl_destroy_client: client exits pid(2377)
+[  681.014583] zocl-drm axi:zyxclmm_drm: zocl_create_client: created KDS client for pid(1277), ret: 0

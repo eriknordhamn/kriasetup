@@ -6,9 +6,10 @@
 - The boot firmware (`BOOT.BIN`) is in QSPI on the SOM and is **shared** by every card.
 - Each SD card is a complete, independent OS, including its own `/boot/firmware` (boot script,
   `cma=` value, kernel, device tree). Settings and installed workarounds don't carry over.
-- Swapping cards switches OS, as long as one firmware suits both.
+- Swapping cards switches OS, as long as one firmware suits both. Whether v1.04 runs 24.04 is
+  **not known yet**: test it before relying on this setup.
 
-## Firmware: keep v1.04 (Image B) active
+## Firmware: keep v1.04 (Image B) active (if 24.04 boots on it)
 | OS | AMD's requirement (wiki snapshot in `references/`) | v1.04 |
 |---|---|---|
 | Ubuntu Desktop 22.04 | 2022.1 or later, except 1.04 (DP on first boot only) | Proven here, including PYNQ (`docs/changelog.md`, 2026-11-27) |
