@@ -14,6 +14,47 @@ already built in. On stock Kria Ubuntu, the **Kria-PYNQ** installer adds that:
 A plain `pip install pynq` on 22.04 failed for lack of exactly these pieces (`kr260intro`
 STATUS.md, "PYNQ install on the KR260": no ARM wheel, `xf86drm.h`, `libxlnk_cma.h`).
 
+## Why Kria-PYNQ exists, and why it lags
+**On PYNQ's own boards** (PYNQ-Z2, ZCU104, …), PYNQ ships the **whole SD image**. PYNQ's build
+system (`sdbuild`) takes an Ubuntu root filesystem, a Xilinx kernel and boot files, XRT, Python
+and the library, and builds and tests them together. It's effectively a small distribution with
+PYNQ preinstalled. "PYNQ 4.0 supports Ubuntu 24.04" means *those images* are now Noble-based.
+
+**On Kria, Canonical and AMD own the OS** (the official Kria Ubuntu image), so PYNQ can't ship
+its own image there. Kria-PYNQ is an *add-on* that retrofits what a PYNQ image would contain:
+- **XRT matched to the kernel:** since PYNQ 3.0, `allocate()` and bitstream loading go through XRT
+  and its kernel driver `zocl` (replacing the old `libxlnk` CMA allocator). XRT user space must
+  match the `zocl` module in that Ubuntu kernel.
+- **A device-tree node for `zocl`:** the Kria Ubuntu device tree has none, so the driver never
+  binds. `insert_dtbo.py` adds an overlay at every login. That's the piece most tied to the
+  kernel and firmware.
+- **Environment for root:** `XILINX_XRT`, the venv, a working `xclbinutil`.
+- **KR260 extras:** board overlays, notebooks, Jupyter.
+
+Each of these is tied to one Ubuntu release (its kernel, the Xilinx PPA's XRT, its Python
+version). A new LTS breaks the glue and someone has to redo it. Kria-PYNQ is a small separate
+repo (23 commits) and hasn't been redone for 24.04, while AMD's Kria effort moved to EDF/Yocto +
+XRT. That's an inference: it looks unmaintained for 24.04 rather than deliberately unsupported.
+
+## Assessment (2026-11-29)
+PYNQ itself is maintained (4.0: Ubuntu 24.04, Python 3.12, JupyterLab 4, Versal, Vivado 2025.2),
+but for its own images. **PYNQ on Kria is what's outdated.** Ubuntu 22.04 standard support ends
+in April 2027, so the working 22.04 + Kria-PYNQ setup has a shelf life.
+
+For the goal here (an AXI block in the PL driven from Python), PYNQ is convenience, not a
+requirement. `MMIO` and `allocate()` are thin wrappers over:
+- registers: `mmap` of the AXI window (UIO or `/dev/mem`), read and written with numpy;
+- DMA buffers: physically contiguous memory from XRT (`pyxrt`) or `u-dma-buf`, plus driving the
+  AXI DMA registers directly;
+- bitstream loading: `xmutil loadapp` / `fpgautil` with a device-tree overlay. That's AMD's
+  supported Kria path, with no PYNQ involved.
+
+**Plan:**
+1. Keep PYNQ on the 22.04 card for now (works; fine for `kr260intro` until 2027).
+2. Next, learn that layer underneath. It works on 24.04 and survives Ubuntu upgrades. A good
+   candidate for a `kr260intro` step.
+3. Port Kria-PYNQ to 24.04 only if PYNQ on 24.04 becomes a must (most effort, stays fragile).
+
 ## What exists (2026-11-29)
 | Item | Version | Ubuntu / Python | Source |
 |---|---|---|---|
