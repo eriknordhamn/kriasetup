@@ -5,6 +5,22 @@ Details and background: `docs/display.md`.
 
 ---
 
+## 2026-11-30: Desktop installed on the 24.04 card
+
+**What:** `sudo apt install ubuntu-desktop-minimal` on the Ubuntu 24.04 Server card, by the user.
+Applies only to that SD card; the 22.04 card is unchanged.
+
+**Why:** a local GUI on the 24.04 card (`docs/dual-sd.md` → "Desktop on the 24.04 card").
+
+**How it was verified:** pending: display on DP-1, session type (Wayland/Xorg), CMA free with
+GNOME running (GNOME took ~880 MB of CMA on 22.04; the 24.04 card has `cma=800M`).
+
+**Is it still needed?** Only if you use the desktop on that card; SSH works without it.
+
+**How to remove it:** `sudo apt remove ubuntu-desktop-minimal && sudo apt autoremove`, then reboot.
+
+---
+
 ## 2026-11-29: Boot firmware v1.05 flashed into Image A and validated
 
 **What:** v1.05 (`K26-BootFW-v1.05.bin`, SDT build) written to Image A (overwrote v1.08) by the

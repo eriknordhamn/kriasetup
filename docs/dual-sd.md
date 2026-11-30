@@ -1,6 +1,7 @@
 # Two SD cards: Ubuntu 22.04 Desktop and Ubuntu 24.04 Server
 
-**Status:** both cards boot on v1.05. The 24.04 card is installed and updated (2026-11-29);
+**Status:** both cards boot on v1.05. The 24.04 card is installed and updated (2026-11-29), and
+`ubuntu-desktop-minimal` was added on 2026-11-30 (results pending, see "Desktop on the 24.04 card").
 PYNQ on 24.04 isn't tried yet.
 
 ## How it fits together
@@ -105,6 +106,10 @@ Use the PC as screen and browser, and the board as an SSH target.
 5. Optional: VS Code **Remote-SSH** on the PC for editing, a terminal and file transfer.
 
 ## Desktop on the 24.04 card (optional)
+**Installed 2026-11-30** by the user (`ubuntu-desktop-minimal`). Still to record: whether GNOME
+shows on DP-1 and at what mode, Wayland or Xorg session, and `grep -i cma /proc/meminfo` with
+the desktop running.
+
 ```sh
 sudo apt update
 sudo apt install ubuntu-desktop-minimal
