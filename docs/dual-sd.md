@@ -129,9 +129,13 @@ one) closes with it.
 
 Until the next reboot:
 ```sh
-sudo systemctl isolate multi-user.target     # stop the desktop, text mode only
-sudo systemctl isolate graphical.target      # bring it back
+sudo systemctl stop display-manager     # desktop off (login screen + GNOME)
+sudo systemctl start display-manager    # back on
 ```
+`display-manager` is an alias for whatever runs the login screen (`gdm3` on Ubuntu). A more
+thorough variant is `sudo systemctl isolate multi-user.target` (undo: `… graphical.target`):
+`isolate` switches the system to that target and stops every unit it doesn't need, i.e. the
+systemd version of runlevel 3 vs 5.
 On the 22.04 Kria image, AMD's commands do the same: `sudo xmutil desktop_disable` /
 `sudo xmutil desktop_enable`.
 
