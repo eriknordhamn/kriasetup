@@ -123,6 +123,27 @@ sudo reboot
   Xorg** (pick it on the login screen).
 - Remove: `sudo apt remove ubuntu-desktop-minimal && sudo apt autoremove`.
 
+## Turning the desktop off (both cards)
+Run from **SSH or the serial console**: a terminal inside the desktop (and a Claude Code session in
+one) closes with it.
+
+Until the next reboot:
+```sh
+sudo systemctl isolate multi-user.target     # stop the desktop, text mode only
+sudo systemctl isolate graphical.target      # bring it back
+```
+On the 22.04 Kria image, AMD's commands do the same: `sudo xmutil desktop_disable` /
+`sudo xmutil desktop_enable`.
+
+Boot without the desktop until changed back:
+```sh
+sudo systemctl set-default multi-user.target   # boot to text mode
+sudo systemctl set-default graphical.target    # undo
+```
+`systemctl get-default` shows the current setting. The desktop's display and GPU buffers come from
+CMA, so turning it off should free most of the pool: compare `grep -i cma /proc/meminfo` before
+and after, and record it in `docs/cma.md`.
+
 ## Open questions (24.04 card)
 - [x] Does Kria-PYNQ support Ubuntu 24.04? **No**: `install.sh` exits on anything but 22.04.
   PYNQ 4.0 targets 24.04 but has no Kria installer. Options: `docs/pynq.md`.

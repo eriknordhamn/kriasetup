@@ -71,6 +71,9 @@ grep -i cmafree /proc/meminfo
 ```
 If the desktop accounts for most of it, the cheapest fix is to run without the desktop when
 you need big buffers.
+On either card, `sudo systemctl isolate multi-user.target` does the same as
+`xmutil desktop_disable` (undo: `isolate graphical.target`); to boot without the desktop, see
+`docs/dual-sd.md` → "Turning the desktop off".
 
 ### Experiment: how much CMA does the desktop use? (planned, not run yet)
 **Question:** would `pynq.allocate()` get noticeably more buffer with the desktop and GUI off?
